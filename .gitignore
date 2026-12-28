@@ -7,3 +7,6 @@ outputs/
 *.onnx
 *.tflite
 .DS_Store
+
+# Les démonstrations du catalogue sont des livrables versionnés.
+!docs/catalogue/clips/*.mp4

@@ -12,6 +12,12 @@ Moteur de postproduction original pour assistants IA et studios web. Il n'utilis
 - Outil séparé de retiming audio/vidéo par vitesse progressive, testé sur média synthétique.
 - La qualité visuelle professionnelle, les performances 1080p/4K et tous les équivalents exacts ne sont pas certifiés. Voir [benchmark](docs/BENCHMARK.md).
 
+## Catalogue vidéo interactif
+
+- Le catalogue est prêt pour GitHub Pages : dans Settings → Pages, choisir Deploy from a branch, `main` et `/docs`. Le site peut aussi être servi par tout hébergeur statique.
+- [Fichiers du catalogue](docs/catalogue/) : démonstrations MP4 originales, filtres, favoris, prompts et plans JSON.
+- Régénérer : `python tools/build_catalogue.py && python tools/build_catalogue_data.py`. Les démonstrations utilisent une scène illustrative, un masque et des coordonnées de visage contrôlés, des visuels et mesures synthétiques. Elles ne valident pas la détection automatique ou une qualité photoréaliste.
+
 ## Installation
 
 Python 3.10–3.12 recommandé, FFmpeg et ffprobe sur le PATH, DejaVu Sans (polices système). Sous Linux, installer par exemple le paquet système fonts-dejavu-core. Si la police n'est pas trouvée, installer DejaVu Sans avant le rendu.
