@@ -1,147 +1,893 @@
 {
-  "version": "0.1.0",
-  "status": "specification-only",
+  "version": "0.2.0",
+  "status": "implemented-preview",
   "effects": [
     {
-      "id": "orbit",
-      "label": "Cartes en orbite",
-      "requires": [
-        "images"
+      "id": "warm-grade",
+      "category": "color",
+      "label": "Ambre",
+      "needs": [],
+      "defaults": {}
+    },
+    {
+      "id": "cool-grade",
+      "category": "color",
+      "label": "Océan",
+      "needs": [],
+      "defaults": {}
+    },
+    {
+      "id": "mono-grade",
+      "category": "color",
+      "label": "Noir et blanc",
+      "needs": [],
+      "defaults": {}
+    },
+    {
+      "id": "contrast-grade",
+      "category": "color",
+      "label": "Contraste dense",
+      "needs": [],
+      "defaults": {}
+    },
+    {
+      "id": "pastel-grade",
+      "category": "color",
+      "label": "Pastel doux",
+      "needs": [],
+      "defaults": {}
+    },
+    {
+      "id": "teal-orange",
+      "category": "color",
+      "label": "Cyan et orange",
+      "needs": [],
+      "defaults": {}
+    },
+    {
+      "id": "vivid-grade",
+      "category": "color",
+      "label": "Couleurs intenses",
+      "needs": [],
+      "defaults": {}
+    },
+    {
+      "id": "grade-wipe",
+      "category": "color",
+      "label": "Comparaison avant/après",
+      "needs": [],
+      "defaults": {}
+    },
+    {
+      "id": "edge-shade",
+      "category": "color",
+      "label": "Vignette",
+      "needs": [],
+      "defaults": {
+        "intensity": 0.48
+      }
+    },
+    {
+      "id": "film-grain",
+      "category": "color",
+      "label": "Grain cinéma",
+      "needs": [],
+      "defaults": {
+        "intensity": 0.15
+      }
+    },
+    {
+      "id": "quick-punch",
+      "category": "camera",
+      "label": "Zoom d'accent",
+      "needs": [],
+      "defaults": {
+        "zoom": 1.42
+      }
+    },
+    {
+      "id": "slow-push",
+      "category": "camera",
+      "label": "Approche cinéma",
+      "needs": [],
+      "defaults": {
+        "zoom": 1.45
+      }
+    },
+    {
+      "id": "pull-back",
+      "category": "camera",
+      "label": "Recul progressif",
+      "needs": [],
+      "defaults": {
+        "zoom": 1.45
+      }
+    },
+    {
+      "id": "face-focus",
+      "category": "camera",
+      "label": "Cadrage visage",
+      "needs": [
+        "face"
       ],
-      "parameters": {
-        "count": {
-          "type": "integer",
-          "default": 5,
-          "min": 1,
-          "max": 12
-        },
-        "speed": {
-          "type": "number",
-          "default": 1
-        }
+      "defaults": {
+        "zoom": 1.3
       }
     },
     {
-      "id": "spotlight",
-      "label": "Éclairage focalisé",
-      "requires": [],
-      "parameters": {
-        "intensity": {
-          "type": "number",
-          "default": 0.7,
-          "min": 0,
-          "max": 1
-        }
+      "id": "camera-drift",
+      "category": "camera",
+      "label": "Dérive latérale",
+      "needs": [],
+      "defaults": {
+        "zoom": 1.2
       }
     },
     {
-      "id": "backdrop-word",
-      "label": "Texte derrière une personne",
-      "requires": [
-        "text"
+      "id": "camera-shake",
+      "category": "camera",
+      "label": "Secousse contrôlée",
+      "needs": [],
+      "defaults": {
+        "intensity": 0.3
+      }
+    },
+    {
+      "id": "soft-focus",
+      "category": "camera",
+      "label": "Flou de fond",
+      "needs": [
+        "mask"
       ],
-      "parameters": {
-        "text": {
-          "type": "string"
-        },
-        "color": {
-          "type": "string",
-          "default": "#FFFFFF"
-        }
+      "defaults": {
+        "intensity": 0.65
       }
     },
     {
-      "id": "broll-split",
-      "label": "B-roll et présentateur",
-      "requires": [
-        "broll"
+      "id": "subject-light",
+      "category": "camera",
+      "label": "Lumière sur le sujet",
+      "needs": [
+        "mask"
       ],
-      "parameters": {
-        "broll": {
-          "type": "string"
-        },
-        "layout": {
-          "type": "string",
-          "default": "top-bottom"
-        }
+      "defaults": {
+        "intensity": 0.7
       }
     },
     {
-      "id": "lean-in",
-      "label": "Zoom dynamique",
-      "requires": [],
-      "parameters": {
-        "zoom": {
-          "type": "number",
-          "default": 1.35,
-          "min": 1,
-          "max": 2
-        }
+      "id": "corner-focus",
+      "category": "camera",
+      "label": "Alternance de cadrage",
+      "needs": [],
+      "defaults": {
+        "zoom": 1.18
       }
     },
     {
-      "id": "moody",
-      "label": "Colorimétrie cinématique",
-      "requires": [],
-      "parameters": {
-        "grade": {
-          "type": "string",
-          "default": "warm"
-        }
-      }
-    },
-    {
-      "id": "glass-widgets",
-      "label": "Cartes translucides",
-      "requires": [],
-      "parameters": {
-        "title": {
-          "type": "string",
-          "default": ""
-        },
-        "value": {
-          "type": "string",
-          "default": ""
-        }
-      }
-    },
-    {
-      "id": "locked-on",
-      "label": "Cadrage suivi du visage",
-      "requires": [],
-      "parameters": {
-        "zoom": {
-          "type": "number",
-          "default": 1.2,
-          "min": 1,
-          "max": 2
-        }
-      }
-    },
-    {
-      "id": "countdown-flip",
-      "label": "Compte à rebours animé",
-      "requires": [],
-      "parameters": {
-        "from": {
-          "type": "integer",
-          "default": 3,
-          "min": 1,
-          "max": 10
-        }
-      }
-    },
-    {
-      "id": "logo-pop",
-      "label": "Logos animés",
-      "requires": [
-        "logos"
+      "id": "rear-title",
+      "category": "depth",
+      "label": "Titre en arrière-plan",
+      "needs": [
+        "mask"
       ],
-      "parameters": {
-        "logos": {
-          "type": "string"
-        }
+      "defaults": {
+        "text": "NOUVEAU",
+        "color": "#F7F4E8"
+      }
+    },
+    {
+      "id": "neon-sign",
+      "category": "depth",
+      "label": "Enseigne lumineuse",
+      "needs": [
+        "mask"
+      ],
+      "defaults": {
+        "text": "VOTRE MARQUE",
+        "color": "#77F5D1"
+      }
+    },
+    {
+      "id": "background-solid",
+      "category": "depth",
+      "label": "Fond coloré",
+      "needs": [
+        "mask"
+      ],
+      "defaults": {
+        "color": "#28485C"
+      }
+    },
+    {
+      "id": "background-image",
+      "category": "depth",
+      "label": "Fond image",
+      "needs": [
+        "mask",
+        "assets"
+      ],
+      "defaults": {}
+    },
+    {
+      "id": "subject-outline",
+      "category": "depth",
+      "label": "Contour du sujet",
+      "needs": [
+        "mask"
+      ],
+      "defaults": {
+        "color": "#36D6BE"
+      }
+    },
+    {
+      "id": "radial-rays",
+      "category": "depth",
+      "label": "Rayons derrière le sujet",
+      "needs": [
+        "mask"
+      ],
+      "defaults": {
+        "color": "#F5BA69"
+      }
+    },
+    {
+      "id": "kinetic-title",
+      "category": "text",
+      "label": "Titre cinétique",
+      "needs": [],
+      "defaults": {
+        "text": "DÉCOUVREZ"
+      }
+    },
+    {
+      "id": "lower-third",
+      "category": "text",
+      "label": "Cartouche de présentation",
+      "needs": [],
+      "defaults": {
+        "text": "VOTRE NOM",
+        "subtitle": "Présentation"
+      }
+    },
+    {
+      "id": "headline-banner",
+      "category": "text",
+      "label": "Bandeau éditorial",
+      "needs": [],
+      "defaults": {
+        "text": "À LA UNE"
+      }
+    },
+    {
+      "id": "typewriter",
+      "category": "text",
+      "label": "Texte lettre par lettre",
+      "needs": [],
+      "defaults": {
+        "text": "Votre message"
+      }
+    },
+    {
+      "id": "ink-draw",
+      "category": "text",
+      "label": "Écriture révélée",
+      "needs": [],
+      "defaults": {
+        "text": "Une idée",
+        "color": "#F6CB83"
+      }
+    },
+    {
+      "id": "crossout",
+      "category": "text",
+      "label": "Texte barré",
+      "needs": [],
+      "defaults": {
+        "text": "ANCIEN",
+        "color": "#ED6A5A"
+      }
+    },
+    {
+      "id": "impact-seal",
+      "category": "text",
+      "label": "Tampon dynamique",
+      "needs": [],
+      "defaults": {
+        "text": "VALIDÉ",
+        "color": "#F4AC57"
+      }
+    },
+    {
+      "id": "text-cutout",
+      "category": "text",
+      "label": "Texte ajouré",
+      "needs": [],
+      "defaults": {
+        "text": "FOCUS",
+        "color": "#F4C581"
+      }
+    },
+    {
+      "id": "label-tape",
+      "category": "text",
+      "label": "Étiquette papier",
+      "needs": [],
+      "defaults": {
+        "text": "À RETENIR",
+        "color": "#FFD68B"
+      }
+    },
+    {
+      "id": "title-glow",
+      "category": "text",
+      "label": "Titre incandescent",
+      "needs": [],
+      "defaults": {
+        "text": "IMPACT",
+        "color": "#FFB86B"
+      }
+    },
+    {
+      "id": "glass-stat",
+      "category": "graphics",
+      "label": "Carte métrique",
+      "needs": [],
+      "defaults": {
+        "text": "OBJECTIF",
+        "value": "100"
+      }
+    },
+    {
+      "id": "number-rise",
+      "category": "graphics",
+      "label": "Compteur progressif",
+      "needs": [],
+      "defaults": {
+        "text": "CLIENTS",
+        "value": 100
+      }
+    },
+    {
+      "id": "line-chart",
+      "category": "graphics",
+      "label": "Courbe animée",
+      "needs": [],
+      "defaults": {
+        "text": "ÉVOLUTION",
+        "values": [
+          2,
+          3,
+          2.7,
+          5,
+          4.4,
+          7
+        ]
+      }
+    },
+    {
+      "id": "bar-chart",
+      "category": "graphics",
+      "label": "Histogramme animé",
+      "needs": [],
+      "defaults": {
+        "text": "RÉSULTATS",
+        "values": [
+          4,
+          7,
+          5,
+          9
+        ]
+      }
+    },
+    {
+      "id": "ring-progress",
+      "category": "graphics",
+      "label": "Anneau de progression",
+      "needs": [],
+      "defaults": {
+        "text": "PROGRESSION",
+        "value": 75
+      }
+    },
+    {
+      "id": "task-board",
+      "category": "graphics",
+      "label": "Checklist progressive",
+      "needs": [],
+      "defaults": {
+        "items": [
+          "Découvrir",
+          "Choisir",
+          "Commander"
+        ],
+        "text": "ÉTAPES"
+      }
+    },
+    {
+      "id": "switch-board",
+      "category": "graphics",
+      "label": "Panneau d'options",
+      "needs": [],
+      "defaults": {
+        "items": [
+          "Service actif",
+          "Suivi",
+          "Notifications"
+        ]
+      }
+    },
+    {
+      "id": "rank-board",
+      "category": "graphics",
+      "label": "Classement",
+      "needs": [],
+      "defaults": {
+        "items": [
+          "Produit A",
+          "Produit B",
+          "Produit C"
+        ]
+      }
+    },
+    {
+      "id": "receipt-card",
+      "category": "graphics",
+      "label": "Ticket récapitulatif",
+      "needs": [],
+      "defaults": {
+        "items": [
+          "Article",
+          "Quantité",
+          "Total"
+        ],
+        "text": "RÉCAPITULATIF"
+      }
+    },
+    {
+      "id": "flip-clock",
+      "category": "graphics",
+      "label": "Compte à rebours",
+      "needs": [],
+      "defaults": {
+        "value": 3
+      }
+    },
+    {
+      "id": "edit-timeline",
+      "category": "graphics",
+      "label": "Rail de montage",
+      "needs": [],
+      "defaults": {
+        "text": "MONTAGE"
+      }
+    },
+    {
+      "id": "message-stack",
+      "category": "social",
+      "label": "Bulles de messages",
+      "needs": [],
+      "defaults": {
+        "items": [
+          "Bonjour !",
+          "Découvrez notre offre",
+          "Contactez-nous"
+        ]
+      }
+    },
+    {
+      "id": "comment-card",
+      "category": "social",
+      "label": "Commentaire animé",
+      "needs": [],
+      "defaults": {
+        "text": "Super idée !",
+        "subtitle": "COMMENTAIRE"
+      }
+    },
+    {
+      "id": "follow-action",
+      "category": "social",
+      "label": "Bouton d'abonnement",
+      "needs": [],
+      "defaults": {
+        "text": "SUIVRE"
+      }
+    },
+    {
+      "id": "social-frame",
+      "category": "social",
+      "label": "Encadrement vidéo",
+      "needs": [],
+      "defaults": {
+        "text": "@votreprofil"
+      }
+    },
+    {
+      "id": "magazine-cover",
+      "category": "social",
+      "label": "Couverture éditoriale",
+      "needs": [],
+      "defaults": {
+        "text": "ÉDITION",
+        "subtitle": "Le rendez-vous créatif"
+      }
+    },
+    {
+      "id": "notification",
+      "category": "social",
+      "label": "Notification générique",
+      "needs": [],
+      "defaults": {
+        "text": "Nouvelle commande",
+        "subtitle": "INFORMATION"
+      }
+    },
+    {
+      "id": "satellite-cards",
+      "category": "media",
+      "label": "Orbite autour du sujet",
+      "needs": [
+        "assets",
+        "mask"
+      ],
+      "defaults": {}
+    },
+    {
+      "id": "media-fan",
+      "category": "media",
+      "label": "Éventail média",
+      "needs": [
+        "assets"
+      ],
+      "defaults": {}
+    },
+    {
+      "id": "media-carousel",
+      "category": "media",
+      "label": "Carrousel perspective",
+      "needs": [
+        "assets"
+      ],
+      "defaults": {}
+    },
+    {
+      "id": "media-wall",
+      "category": "media",
+      "label": "Mur d'images",
+      "needs": [
+        "assets",
+        "mask"
+      ],
+      "defaults": {}
+    },
+    {
+      "id": "card-stack",
+      "category": "media",
+      "label": "Pile de cartes",
+      "needs": [
+        "assets"
+      ],
+      "defaults": {}
+    },
+    {
+      "id": "media-lineup",
+      "category": "media",
+      "label": "Alignement de visuels",
+      "needs": [
+        "assets"
+      ],
+      "defaults": {}
+    },
+    {
+      "id": "gallery-grid",
+      "category": "media",
+      "label": "Grille de galerie",
+      "needs": [
+        "assets"
+      ],
+      "defaults": {}
+    },
+    {
+      "id": "brand-orbit",
+      "category": "media",
+      "label": "Logos tournants",
+      "needs": [
+        "assets"
+      ],
+      "defaults": {}
+    },
+    {
+      "id": "split-media",
+      "category": "media",
+      "label": "Vidéo et démonstration",
+      "needs": [
+        "assets"
+      ],
+      "defaults": {
+        "text": ""
+      }
+    },
+    {
+      "id": "picture-in-picture",
+      "category": "media",
+      "label": "Incrustation média",
+      "needs": [
+        "assets"
+      ],
+      "defaults": {}
+    },
+    {
+      "id": "product-card",
+      "category": "media",
+      "label": "Fiche produit",
+      "needs": [
+        "assets"
+      ],
+      "defaults": {
+        "text": "PRODUIT",
+        "value": "Prix"
+      }
+    },
+    {
+      "id": "media-matchcut",
+      "category": "media",
+      "label": "Alternance de visuels",
+      "needs": [
+        "assets"
+      ],
+      "defaults": {
+        "text": ""
+      }
+    },
+    {
+      "id": "confetti-burst",
+      "category": "particles",
+      "label": "Confettis",
+      "needs": [],
+      "defaults": {
+        "count": 80,
+        "color": "#F3BA67"
+      }
+    },
+    {
+      "id": "floating-sparks",
+      "category": "particles",
+      "label": "Éclats flottants",
+      "needs": [],
+      "defaults": {
+        "count": 35
+      }
+    },
+    {
+      "id": "symbol-rain",
+      "category": "particles",
+      "label": "Pluie de symboles",
+      "needs": [],
+      "defaults": {
+        "items": [
+          "+",
+          "✓",
+          "•",
+          "×"
+        ],
+        "count": 24
+      }
+    },
+    {
+      "id": "dot-mosaic",
+      "category": "transition",
+      "label": "Révélation mosaïque",
+      "needs": [],
+      "defaults": {}
+    },
+    {
+      "id": "tunnel-echo",
+      "category": "transition",
+      "label": "Écho de profondeur",
+      "needs": [],
+      "defaults": {}
+    },
+    {
+      "id": "glitch-slices",
+      "category": "transition",
+      "label": "Glitch horizontal",
+      "needs": [],
+      "defaults": {}
+    },
+    {
+      "id": "flash-dissolve",
+      "category": "transition",
+      "label": "Flash doux",
+      "needs": [],
+      "defaults": {
+        "intensity": 0.75
+      }
+    },
+    {
+      "id": "letterbox",
+      "category": "transition",
+      "label": "Cadrage cinémascope",
+      "needs": [],
+      "defaults": {}
+    },
+    {
+      "id": "freeze-note",
+      "category": "transition",
+      "label": "Arrêt sur image annoté",
+      "needs": [],
+      "defaults": {
+        "text": "REGARDEZ"
+      }
+    },
+    {
+      "id": "sketch-arrow",
+      "category": "graphics",
+      "label": "Flèche dessinée",
+      "needs": [],
+      "defaults": {
+        "text": "ICI"
+      }
+    },
+    {
+      "id": "selection-box",
+      "category": "graphics",
+      "label": "Encadré de sélection",
+      "needs": [],
+      "defaults": {
+        "text": "2×"
+      }
+    },
+    {
+      "id": "waveform",
+      "category": "graphics",
+      "label": "Visualisation audio",
+      "needs": [
+        "audio"
+      ],
+      "defaults": {}
+    },
+    {
+      "id": "speed-indicator",
+      "category": "graphics",
+      "label": "Courbe d'accélération visuelle",
+      "needs": [],
+      "defaults": {}
+    },
+    {
+      "id": "frosted-dashboard",
+      "category": "graphics",
+      "label": "Tableau de bord translucide",
+      "needs": [],
+      "defaults": {
+        "text": "PERFORMANCE",
+        "value": 75,
+        "values": [
+          2,
+          4,
+          3,
+          6,
+          9
+        ]
+      }
+    },
+    {
+      "id": "promo-price",
+      "category": "graphics",
+      "label": "Prix promotionnel",
+      "needs": [],
+      "defaults": {
+        "text": "OFFRE",
+        "value": "20 000 Ar",
+        "subtitle": "Disponible maintenant"
+      }
+    },
+    {
+      "id": "headline-split",
+      "category": "graphics",
+      "label": "Titre et vidéo en deux zones",
+      "needs": [],
+      "defaults": {
+        "text": "À DÉCOUVRIR",
+        "subtitle": "Votre message",
+        "color": "#E6C28D"
+      }
+    },
+    {
+      "id": "technical-grid",
+      "category": "depth",
+      "label": "Grille technique en arrière-plan",
+      "needs": [
+        "mask"
+      ],
+      "defaults": {
+        "color": "#9FE4D3"
+      }
+    },
+    {
+      "id": "duotone-poster",
+      "category": "depth",
+      "label": "Affiche bichrome",
+      "needs": [
+        "mask"
+      ],
+      "defaults": {
+        "text": "CRÉATION",
+        "color": "#EAA65D"
+      }
+    },
+    {
+      "id": "headline-stack",
+      "category": "graphics",
+      "label": "Cartes de titres",
+      "needs": [],
+      "defaults": {
+        "items": [
+          "Une idée",
+          "Un projet",
+          "Un résultat"
+        ]
+      }
+    },
+    {
+      "id": "radial-meter",
+      "category": "graphics",
+      "label": "Cadran de mesure",
+      "needs": [],
+      "defaults": {
+        "text": "SCORE",
+        "value": 75
+      }
+    },
+    {
+      "id": "pixel-sort",
+      "category": "transition",
+      "label": "Bandes de pixels",
+      "needs": [],
+      "defaults": {}
+    },
+    {
+      "id": "scanline",
+      "category": "color",
+      "label": "Balayage lumineux",
+      "needs": [],
+      "defaults": {
+        "color": "#8DEDD6"
+      }
+    },
+    {
+      "id": "split-comparison",
+      "category": "media",
+      "label": "Comparaison de deux visuels",
+      "needs": [
+        "assets"
+      ],
+      "defaults": {
+        "text": "COMPARATIF"
+      }
+    },
+    {
+      "id": "caption-burst",
+      "category": "text",
+      "label": "Sous-titres par groupes de mots",
+      "needs": [],
+      "defaults": {
+        "text": "Votre phrase",
+        "color": "#FFE396"
       }
     }
-  ]
+  ],
+  "aliases": {
+    "lean-in": "quick-punch",
+    "locked-on": "face-focus",
+    "spotlight": "subject-light",
+    "backdrop-word": "rear-title",
+    "orbit": "satellite-cards",
+    "broll-split": "split-media",
+    "moody": "contrast-grade",
+    "glass-widgets": "glass-stat",
+    "countdown-flip": "flip-clock",
+    "logo-pop": "brand-orbit",
+    "carousel-spin": "media-carousel",
+    "slow-zoom": "slow-push"
+  }
 }
