@@ -1,0 +1,6 @@
+{"effects":[
+  {"type":"warm-grade","start":0,"end":3,"params":{}},
+  {"type":"quick-punch","start":0.4,"end":1.8,"params":{"zoom":1.25}},
+  {"type":"lower-third","start":0.6,"end":2.8,"params":{"text":"VideoEffet","subtitle":"Montage créatif","color":"#36D6BE"}},
+  {"type":"confetti-burst","start":2.1,"end":3,"params":{"count":55}}
+]}
