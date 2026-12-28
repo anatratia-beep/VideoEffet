@@ -1,0 +1,147 @@
+{
+  "version": "0.1.0",
+  "status": "specification-only",
+  "effects": [
+    {
+      "id": "orbit",
+      "label": "Cartes en orbite",
+      "requires": [
+        "images"
+      ],
+      "parameters": {
+        "count": {
+          "type": "integer",
+          "default": 5,
+          "min": 1,
+          "max": 12
+        },
+        "speed": {
+          "type": "number",
+          "default": 1
+        }
+      }
+    },
+    {
+      "id": "spotlight",
+      "label": "Éclairage focalisé",
+      "requires": [],
+      "parameters": {
+        "intensity": {
+          "type": "number",
+          "default": 0.7,
+          "min": 0,
+          "max": 1
+        }
+      }
+    },
+    {
+      "id": "backdrop-word",
+      "label": "Texte derrière une personne",
+      "requires": [
+        "text"
+      ],
+      "parameters": {
+        "text": {
+          "type": "string"
+        },
+        "color": {
+          "type": "string",
+          "default": "#FFFFFF"
+        }
+      }
+    },
+    {
+      "id": "broll-split",
+      "label": "B-roll et présentateur",
+      "requires": [
+        "broll"
+      ],
+      "parameters": {
+        "broll": {
+          "type": "string"
+        },
+        "layout": {
+          "type": "string",
+          "default": "top-bottom"
+        }
+      }
+    },
+    {
+      "id": "lean-in",
+      "label": "Zoom dynamique",
+      "requires": [],
+      "parameters": {
+        "zoom": {
+          "type": "number",
+          "default": 1.35,
+          "min": 1,
+          "max": 2
+        }
+      }
+    },
+    {
+      "id": "moody",
+      "label": "Colorimétrie cinématique",
+      "requires": [],
+      "parameters": {
+        "grade": {
+          "type": "string",
+          "default": "warm"
+        }
+      }
+    },
+    {
+      "id": "glass-widgets",
+      "label": "Cartes translucides",
+      "requires": [],
+      "parameters": {
+        "title": {
+          "type": "string",
+          "default": ""
+        },
+        "value": {
+          "type": "string",
+          "default": ""
+        }
+      }
+    },
+    {
+      "id": "locked-on",
+      "label": "Cadrage suivi du visage",
+      "requires": [],
+      "parameters": {
+        "zoom": {
+          "type": "number",
+          "default": 1.2,
+          "min": 1,
+          "max": 2
+        }
+      }
+    },
+    {
+      "id": "countdown-flip",
+      "label": "Compte à rebours animé",
+      "requires": [],
+      "parameters": {
+        "from": {
+          "type": "integer",
+          "default": 3,
+          "min": 1,
+          "max": 10
+        }
+      }
+    },
+    {
+      "id": "logo-pop",
+      "label": "Logos animés",
+      "requires": [
+        "logos"
+      ],
+      "parameters": {
+        "logos": {
+          "type": "string"
+        }
+      }
+    }
+  ]
+}
