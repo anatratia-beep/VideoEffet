@@ -1,33 +1,19 @@
 ---
 name: videoeffet
-description: Planifier des effets de montage vidéo réutilisables à partir de commandes naturelles et de plans JSON. Utiliser pour une demande de zoom, texte animé, effet autour d'une personne, écran partagé ou transition.
+description: Créer et contrôler un montage vidéo original à partir de fichiers utilisateur, prompts, effets cinématiques, graphiques animés, sous-titres et plans JSON. Utiliser pour les publicités, présentations produit et vidéos face caméra.
 ---
 
-# VideoEffet Skill
+# VideoEffet
 
-Cette version définit uniquement la planification. Ne pas prétendre générer une vidéo si aucun moteur de rendu n'est installé.
+Utiliser le moteur local Python + FFmpeg, sans dépendance à Claude ni à une API payante. Seuls les fichiers fournis et autorisés peuvent être utilisés.
 
-## Entrée
-- Vidéo source (chemin de fichier autorisé)
-- Effet choisi dans `effects/catalog.json`
-- Début et fin (en secondes), ainsi que les paramètres
-- Assets utilisateur, si nécessaires
+1. Examiner la vidéo avec `python engine.py probe SOURCE`. Vérifier durée, orientation, pistes audio et droits des médias.
+2. Consulter le catalogue courant: `python engine.py list`. Sélectionner un effet existant et ses paramètres; ne pas inventer de fonctions ou de médias.
+3. Construire un plan JSON `{"effects":[{"type":"quick-punch","start":1,"end":3,"params":{"zoom":1.3}}]}`. Les temps sont relatifs à la source, en secondes. L'ordre du plan est l'ordre de composition. Les chemins médias sont dans `--root`.
+4. Vérifier les dépendances: `mask` exige un masque vidéo ou un modèle MediaPipe compatible; `face` exige OpenCV; `audio` exige la piste source; `assets` exige les images ou clips de l'utilisateur.
+5. Pour les instructions calées sur une phrase, utiliser les timestamps existants ou `workflow.py transcribe` avec un modèle local; voir [skills/captions/SKILL.md](skills/captions/SKILL.md).
+6. Faire un aperçu `python engine.py preview SOURCE CHECK.png --plan PLAN --time SECONDE --short-side 360`. Vérifier notamment le visage, les limites de l'image, les libellés, la couleur et le timing. Utiliser plusieurs instants si nécessaire.
+7. Rendre vers un nouveau fichier avec `python engine.py render SOURCE SORTIE.mp4 --plan PLAN --short-side 1080 --fps 30`. Ne jamais écraser une sortie ou l'original.
+8. Signaler toute détection manquante (champ `skipped`) et vérifier le rendu avant livraison. Ne pas annoncer une qualité identique à un modèle tiers ou une segmentation fiable sans évaluation.
 
-## Workflow
-1. Vérifier que la vidéo, l'effet et la plage temporelle sont valides.
-2. Produire un plan JSON ayant une clé `effects` contenant des objets `type`, `start`, `end`, `params`.
-3. Vérifier les paramètres selon `effects/catalog.json`, signaler les éléments manquants et éviter d'inventer des assets.
-4. Avant tout rendu : vérifier les outils de rendu disponibles, la licence des assets, les ressources serveur et la compatibilité des effets.
-5. Ne pas modifier le fichier original et toujours demander une vérification visuelle du résultat rendu.
-
-## Exemple
-```json
-{"effects":[{"type":"spotlight","start":0,"end":3,"params":{"intensity":0.7}},{"type":"broll-split","start":3,"end":7,"params":{"broll":"uploads/demo.mp4","layout":"top-bottom"}}]}
-```
-
-## Commandes suggérées
-- `/videoeffet spotlight de 0 à 3 secondes`
-- `/videoeffet orbit de 3 à 6 secondes avec 5 images`
-- `/videoeffet broll-split de 3 à 7 secondes`
-
-Les fonctionnalités visuelles sont des objectifs d'implémentation et non des fonctions opérationnelles dans ce scaffold.
+Workflows dédiés: [publicités](skills/product-ad/SKILL.md), [face caméra](skills/talking-head/SKILL.md), [motion graphics](skills/motion-graphics/SKILL.md), [détourage](skills/depth-compositing/SKILL.md), [sous-titres](skills/captions/SKILL.md), [retiming](skills/retiming/SKILL.md).
